@@ -1,0 +1,96 @@
+/* ===== FONDO GENERAL ===== */
+body {
+  background-color: #f8f5f2;
+  font-family: 'Poppins', sans-serif;
+  color: #5a4a42;
+}
+
+/* ===== TÍTULO ===== */
+h2 {
+  color: #d8a7b1;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+/* ===== CARD ===== */
+.card {
+  background-color: #ffffff;
+  border: 1px solid #eee;
+  border-radius: 15px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+}
+
+/* ===== INPUTS ===== */
+.form-control,
+.form-select {
+  border-radius: 10px;
+  border: 1px solid #ddd;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: #d8a7b1;
+  box-shadow: 0 0 6px rgba(216, 167, 177, 0.4);
+}
+
+/* ===== BOTONES ===== */
+.btn-primary {
+  background-color: #d8a7b1;
+  border: none;
+  color: white;
+  font-weight: 500;
+}
+
+.btn-primary:hover {
+  background-color: #c48c99;
+}
+
+.btn-success {
+  background-color: #a8d5ba;
+  border: none;
+  color: #2f4f4f;
+}
+
+.btn-warning {
+  background-color: #c7d3dd;
+  border: none;
+  color: #2f4f4f;
+}
+
+.btn-danger {
+  background-color: #f4a6a6;
+  border: none;
+  color: white;
+}
+
+/* ===== TABLA ===== */
+.table {
+  background-color: white;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.table thead {
+  background-color: #f0e6e8;
+  color: #5a4a42;
+}
+
+.table-hover tbody tr:hover {
+  background-color: #fdf2f4;
+}
+
+/* ===== BADGES ===== */
+.badge.bg-success {
+  background-color: #a8d5ba !important;
+  color: #2f4f4f;
+}
+
+.badge.bg-danger {
+  background-color: #f4a6a6 !important;
+}
+
+/* ===== IMÁGENES ===== */
+img {
+  border-radius: 10px;
+  border: 2px solid #f0e6e8;
+}

@@ -1,0 +1,75 @@
+<div class="container mt-4">
+
+  <h2 class="mb-4">Reporte de Inventario</h2>
+
+  <div class="row">
+
+    <div class="col-md-3">
+      <div class="card text-center bg-primary text-white">
+        <div class="card-body">
+          <h5>Total Productos</h5>
+          <h2>{{ totalProducts }}</h2>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="card text-center bg-success text-white">
+        <div class="card-body">
+          <h5>Stock Total</h5>
+          <h2>{{ totalStock }}</h2>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="card text-center bg-warning text-dark">
+        <div class="card-body">
+          <h5>Stock Bajo</h5>
+          <h2>{{ lowStock }}</h2>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="card text-center bg-dark text-white">
+        <div class="card-body">
+          <h5>Valor Inventario</h5>
+          <h2>${{ inventoryValue }}</h2>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <hr class="my-4">
+
+  <h4>Listado de Productos</h4>
+
+  <table class="table table-striped mt-3">
+
+    <thead class="table-dark">
+      <tr>
+        <th>ID</th>
+        <th>Producto</th>
+        <th>Categoría</th>
+        <th>Precio</th>
+        <th>Stock</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr *ngFor="let product of products">
+        <td>{{ product.id }}</td>
+        <td>{{ product.nombre }}</td>
+        <td>{{ product.categoria }}</td>
+        <td>${{ product.precio }}</td>
+        <td>{{ product.stock }}</td>
+      </tr>
+
+    </tbody>
+
+  </table>
+
+</div>

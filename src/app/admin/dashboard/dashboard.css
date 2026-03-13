@@ -1,0 +1,77 @@
+.layout {
+  display: flex;
+  height: 100vh;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* ===== SIDEBAR PASTEL ===== */
+.sidebar {
+  width: 220px;
+  background: #ffffff;
+  color: #5a4a42;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-right: 1px solid #eee;
+  box-shadow: 4px 0 15px rgba(0, 0, 0, 0.05);
+}
+
+.sidebar h2 {
+  margin-bottom: 20px;
+  color: #d8a7b1;
+}
+
+.sidebar nav {
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar a {
+  color: #5a4a42;
+  text-decoration: none;
+  margin: 8px 0;
+  padding: 10px;
+  border-radius: 10px;
+  transition: 0.3s;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+  background: #fdf2f4;
+  color: #d8a7b1;
+}
+
+/* Botón logout */
+.sidebar button {
+  padding: 10px;
+  border: none;
+  border-radius: 10px;
+  background: #f4a6a6;
+  color: white;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.sidebar button:hover {
+  background: #e98c8c;
+}
+
+/* ===== CONTENIDO ===== */
+.content {
+  flex: 1;
+  background: #f8f5f2;
+  padding: 20px;
+}
+
+header {
+  margin-bottom: 20px;
+}
+
+.card {
+  border-radius: 15px;
+}
+
+.card-title {
+  color: #5a4a42;
+}

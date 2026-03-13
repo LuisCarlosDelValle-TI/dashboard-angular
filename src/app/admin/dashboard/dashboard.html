@@ -1,0 +1,84 @@
+<div class="container-fluid mt-4">
+
+  <h3><i class="bi bi-speedometer2 me-2"></i>Dashboard</h3>
+  <p class="text-muted">Resumen general del sistema</p>
+
+  <!-- FILA 1 -->
+  <div class="row g-3 mb-4">
+
+    <!-- Usuarios -->
+    <div class="col-md-3">
+      <div class="card shadow-sm">
+        <div class="card-body text-center">
+          <i class="bi bi-people-fill fs-2 text-primary mb-2"></i>
+          <h6 class="text-muted">Usuarios</h6>
+          <h3 class="text-primary">{{ totalUsers }}</h3>
+        </div>
+      </div>
+    </div>
+
+    <!-- Productos -->
+    <div class="col-md-3">
+      <div class="card shadow-sm">
+        <div class="card-body text-center">
+          <i class="bi bi-box-seam fs-2 text-success mb-2"></i>
+          <h6 class="text-muted">Productos</h6>
+          <h3 class="text-success">{{ totalProducts }}</h3>
+        </div>
+      </div>
+    </div>
+
+    <!-- Productos vendidos -->
+    <div class="col-md-3">
+      <div class="card shadow-sm">
+        <div class="card-body text-center">
+          <i class="bi bi-cart-check-fill fs-2 text-warning mb-2"></i>
+          <h6 class="text-muted">Productos vendidos</h6>
+          <h3 class="text-warning">{{ productsSold }}</h3>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ventas hoy -->
+    <div class="col-md-3">
+      <div class="card shadow-sm">
+        <div class="card-body text-center">
+          <i class="bi bi-currency-dollar fs-2 text-info mb-2"></i>
+          <h6 class="text-muted">Ventas hoy</h6>
+          <h3 class="text-info">$ {{ salesToday }}</h3>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- FILA 2 -->
+  <div class="row g-3">
+
+    <!-- Ventas del mes -->
+    <div class="col-md-6">
+      <div class="card shadow-sm">
+        <div class="card-body text-center">
+          <i class="bi bi-graph-up-arrow fs-1 text-success mb-2"></i>
+          <h5>Ventas del mes</h5>
+          <h2 class="text-success">$ {{ salesMonth }}</h2>
+          <p class="text-muted">Ingresos acumulados</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Estado -->
+    <div class="col-md-6">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h5><i class="bi bi-clipboard-check me-2"></i>Estado del negocio</h5>
+          <p class="mb-1">✔ Ventas activas</p>
+          <p class="mb-1">✔ Stock disponible</p>
+          <p class="mb-0">✔ Sistema operativo</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</div>

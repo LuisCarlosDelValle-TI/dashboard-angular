@@ -1,0 +1,25 @@
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div>
+      <h2>Panel Admin</h2>
+
+      <nav>
+        <a routerLink="/admin/dashboard" routerLinkActive="active">Dashboard</a>
+        <a routerLink="/admin/users" routerLinkActive="active">Usuarios</a>
+        <a routerLink="/admin/products" routerLinkActive="active">Productos</a>
+        <a routerLink="/admin/report" routerLinkActive="active">Reporte</a> <!-- ⭐ NUEVO -->
+      </nav>
+    </div>
+
+    <button (click)="logout()">Cerrar sesión</button>
+  </div>
+
+  <!-- CONTENIDO -->
+  <div class="content">
+    <!-- AQUÍ SE CARGAN LAS VISTAS -->
+    <router-outlet></router-outlet>
+  </div>
+
+</div>

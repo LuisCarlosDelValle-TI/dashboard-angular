@@ -1,0 +1,266 @@
+/* FUENTE GLOBAL*/
+body {
+  margin: 0;
+  background-color: #f8f5f2;
+  font-family: 'Poppins', sans-serif;
+  color: #5a4a42;
+}
+
+/*LAYOUT GENERAL */
+.content {
+  background: #f8f5f2;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/*  SIDEBAR PASTEL */
+.sidebar {
+  width: 220px;
+  background: #ffffff;
+  color: #5a4a42;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-right: 1px solid #eee;
+  box-shadow: 4px 0 15px rgba(0, 0, 0, 0.05);
+}
+
+.sidebar h4 {
+  margin-bottom: 20px;
+  color: #d8a7b1;
+  font-weight: 600;
+}
+
+.sidebar .nav-link {
+  color: #5a4a42;
+  text-decoration: none;
+  padding: 10px;
+  border-radius: 10px;
+  transition: 0.3s;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sidebar .nav-link:hover {
+  background: #fdf2f4;
+  color: #d8a7b1;
+}
+
+.sidebar .nav-link.active {
+  background: #d8a7b1;
+  color: white;
+}
+
+/* Iconos sidebar */
+.sidebar .nav-link i {
+  font-size: 18px;
+  transition: 0.3s;
+}
+
+.sidebar .nav-link:hover i {
+  transform: translateX(3px);
+  color: #d8a7b1;
+}
+
+.sidebar .nav-link.active i {
+  color: white;
+}
+
+/* Botón logout */
+.btn-logout {
+  padding: 10px;
+  border: none;
+  border-radius: 10px;
+  background: #f4a6a6;
+  color: white;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn-logout:hover {
+  background: #e98c8c;
+}
+
+/*  HEADER SUPERIOR */
+.admin-header {
+  background: #ffffff;
+  height: 70px;
+  border-bottom: 1px solid #eee;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+}
+
+.notification-icon {
+  font-size: 20px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.notification-icon:hover {
+  color: #d8a7b1;
+  transform: scale(1.1);
+}
+
+.admin-profile {
+  cursor: pointer;
+  padding: 5px 10px;
+  border-radius: 20px;
+  transition: 0.3s;
+}
+
+.admin-profile:hover {
+  background: #fdf2f4;
+}
+
+.admin-avatar {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  border: 2px solid #d8a7b1;
+}
+
+/* CARDS */
+.card {
+  background-color: #ffffff;
+  border: 1px solid #eee;
+  border-radius: 15px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+}
+.card:hover {
+  transform: translateY(-5px);
+  transition: 0.3s;
+}
+
+/* BOTONES */
+.btn-primary {
+  background-color: #d8a7b1;
+  border: none;
+  color: white;
+}
+
+.btn-primary:hover {
+  background-color: #c48c99;
+}
+
+.btn-success {
+  background-color: #a8d5ba;
+  border: none;
+  color: #2f4f4f;
+}
+
+.btn-warning {
+  background-color: #c7d3dd;
+  border: none;
+  color: #2f4f4f;
+}
+
+.btn-danger {
+  background-color: #f4a6a6;
+  border: none;
+  color: white;
+}
+
+/*  TABLAS */
+.table {
+  background-color: white;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.table thead {
+  background-color: #f0e6e8;
+  color: #5a4a42;
+}
+
+.table-hover tbody tr:hover {
+  background-color: #fdf2f4;
+}
+
+/* BADGES  */
+.badge.bg-success {
+  background-color: #a8d5ba !important;
+  color: #2f4f4f;
+}
+
+.badge.bg-danger {
+  background-color: #f4a6a6 !important;
+}
+
+/* INPUTS */
+.form-control,
+.form-select {
+  border-radius: 10px;
+  border: 1px solid #ddd;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: #d8a7b1;
+  box-shadow: 0 0 6px rgba(216, 167, 177, 0.4);
+}
+
+/*  LOGIN  */
+
+.login-container {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #f8f5f2, #fdf2f4);
+}
+
+.login-card {
+  width: 380px;
+  background: #ffffff;
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+  animation: fadeIn 0.6s ease-in-out;
+}
+
+.login-header h2 {
+  color: #d8a7b1;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.login-header p {
+  font-size: 14px;
+  color: #888;
+}
+
+.login-card .form-control {
+  padding: 10px;
+}
+
+.login-card .btn-primary {
+  border-radius: 12px;
+  padding: 10px;
+  font-weight: 500;
+}
+
+.login-card .btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.error-message small {
+  color: #f4a6a6;
+  display: block;
+  margin-top: 5px;
+  font-size: 13px;
+}
+
+/* Animación suave */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
