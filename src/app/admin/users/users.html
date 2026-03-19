@@ -1,91 +1,74 @@
-<div class="container mt-4">
+<div class="gestion-container">
+  <div class="header-section">
+    <h2>Gestión de Usuarios</h2>
+  </div>
 
-  <h2 class="mb-4">Gestión de Usuarios</h2>
+  <div class="form-card">
+   <form [formGroup]="userForm" (ngSubmit)="registrarUsuario()" class="horizontal-form">
+  
+  <div class="input-box">
+    <input type="text" formControlName="nombre" placeholder="Nombre completo" [class.input-error]="campoEsInvalido('nombre')">
+    <small class="error-text" *ngIf="campoEsInvalido('nombre')">El nombre es requerido (mín. 3 letras).</small>
+  </div>
 
-  <!-- Botón agregar -->
-  <button class="btn btn-primary mb-3" (click)="addUser()">
-    <i class="bi bi-person-plus me-1"></i> Agregar Usuario
+  <div class="input-box">
+    <input type="email" formControlName="email" placeholder="Correo electrónico" [class.input-error]="campoEsInvalido('email')">
+    <small class="error-text" *ngIf="campoEsInvalido('email')">Ingresa un correo válido (ej: tucorreo@mail.com).</small>
+  </div>
+
+  <div class="input-box">
+    <input type="password" formControlName="password" placeholder="Contraseña" [class.input-error]="campoEsInvalido('password')">
+    <small class="error-text" *ngIf="campoEsInvalido('password')">Mínimo 5 caracteres.</small>
+  </div>
+
+  <div class="input-box">
+    <input type="text" formControlName="telefono" placeholder="Teléfono (10 dígitos)" [class.input-error]="campoEsInvalido('telefono')">
+    <small class="error-text" *ngIf="campoEsInvalido('telefono')">Debe tener exactamente 10 números.</small>
+  </div>
+
+  <div class="input-box">
+    <select formControlName="id_rol">
+      <option [ngValue]="2">Empleado</option>
+      <option [ngValue]="1">Dueño</option>
+    </select>
+  </div>
+
+  <button type="submit" class="btn-add">
+    <i class="fas fa-user-plus"></i> Agregar
   </button>
-
-  <!-- FORMULARIO -->
-  <div class="card mb-4" *ngIf="showForm">
-    <div class="card-body">
-
-      <form [formGroup]="userForm" (ngSubmit)="saveUser()">
-
-        <div class="mb-3">
-          <label class="form-label">Correo electrónico</label>
-          <input
-            type="email"
-            class="form-control"
-            formControlName="email"
-            placeholder="usuario@email.com"
-          />
-
-          <div
-            class="text-danger mt-1"
-            *ngIf="userForm.get('email')?.invalid && userForm.get('email')?.touched"
-          >
-            <small *ngIf="userForm.get('email')?.errors?.['required']">
-              El correo es obligatorio
-            </small>
-            <small *ngIf="userForm.get('email')?.errors?.['email']">
-              El correo no es válido
-            </small>
-          </div>
-        </div>
-
-        <button type="submit" class="btn btn-success me-2">
-          <i class="bi bi-save me-1"></i>
-          {{ editingUserId ? 'Actualizar' : 'Guardar' }}
-        </button>
-
-        <button type="button" class="btn btn-secondary" (click)="cancel()">
-          Cancelar
-        </button>
-
-      </form>
-
-    </div>
+</form>
   </div>
 
-  <!-- TABLA -->
-  <div class="card">
-    <div class="card-body">
-
-      <table class="table table-hover">
-        <thead class="table-dark">
-          <tr>
-            <th>ID</th>
-            <th>Correo</th>
-            <th class="text-center">Acciones</th>
-          </tr>
-        </thead>
-
-        <tbody>
-          <tr *ngFor="let user of users">
-            <td>{{ user.id }}</td>
-            <td>{{ user.email }}</td>
-            <td class="text-center">
-              <button
-                class="btn btn-sm btn-warning me-2"
-                (click)="editUser(user)">
-                Editar
-              </button>
-
-              <button
-                class="btn btn-sm btn-danger"
-                (click)="deleteUser(user.id)">
-                Eliminar
-              </button>
-            </td>
-          </tr>
-        </tbody>
-
-      </table>
-
-    </div>
+  <div class="table-card">
+    <table class="custom-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nombre</th>
+          <th>Correo</th>
+          <th>Teléfono</th>
+          <th>Rol</th>
+          <th style="text-align: center;">Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+<tr *ngFor="let user of usuarios">
+  <td>#{{ user.id_usuario }}</td>
+  <td>{{ user.nombre }}</td>
+  <td>{{ user.email }}</td>
+  <td>{{ user.telefono }}</td>
+  <td>
+    <span class="role-badge" [ngClass]="user.rol">{{ user.rol }}</span>
+  </td>
+  <td class="actions">
+    <button class="btn-icon edit" (click)="editar(user)">
+  <i class="fas fa-pen"></i>
+</button>
+    <button class="btn-icon delete" (click)="eliminar(user.id_usuario)">
+      <i class="fas fa-trash"></i>
+    </button>
+  </td>
+</tr>      </tbody>
+    </table>
   </div>
-
 </div>
-

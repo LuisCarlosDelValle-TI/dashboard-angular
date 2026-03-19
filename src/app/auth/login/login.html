@@ -1,76 +1,68 @@
-<div class="login-container">
+<div class="login-page-container">
+  <div class="login-form-column">
+    <div class="form-wrapper">
+      <div class="brand-section">
+        <img src="assets/Logo Joselyn.png" alt="Joytec Logo" class="login-logo" onerror="this.src='assets/Logo Joselyn.png'">
+        <h1>Bienvenido a Joytec</h1>
+        <p>Introduce tus credenciales para acceder al Panel</p>
+      </div>
 
-  <div class="login-card">
+      <form [formGroup]="loginForm" (ngSubmit)="submit()" class="pro-form">
+        <div class="input-group">
+          <label for="email">Correo Electrónico</label>
+          <div class="input-wrapper">
+            <i class="fas fa-envelope"></i>
+            <input 
+              type="email" 
+              id="email" 
+              formControlName="email" 
+              placeholder="admin@gmail.com"
+              [class.input-error]="campoEsInvalido('email') || loginError">
+          </div>
+          <small *ngIf="campoEsInvalido('email')" style="color: #ef4444; font-size: 0.8rem; margin-top: 5px; display: block;">
+            Ingresa un correo válido (ej: usuario@dominio.com).
+          </small>
+        </div>
 
-    <div class="login-header text-center">
-      <h2>💎 JoyTech</h2>
-      <p>Acceso al panel administrativo</p>
+        <div class="input-group">
+          <label for="password">Contraseña</label>
+          <div class="input-wrapper">
+            <i class="fas fa-lock"></i>
+            <input 
+              type="password" 
+              id="password" 
+              formControlName="password" 
+              placeholder="••••••••"
+              [class.input-error]="campoEsInvalido('password') || loginError">
+          </div>
+          <small *ngIf="campoEsInvalido('password')" style="color: #ef4444; font-size: 0.8rem; margin-top: 5px; display: block;">
+            La contraseña es obligatoria.
+          </small>
+        </div>
+
+        <div *ngIf="loginError" class="error-feedback">
+          <i class="fas fa-exclamation-circle"></i> {{ errorMessage }}
+        </div>
+
+        <button type="submit" class="login-btn-premium">
+          Iniciar Sesión
+        </button>
+      </form>
+
+      <div class="form-footer">
+        <p>¿Problemas para acceder? Contacta a Soporte.</p>
+        <span>Lumina Joyería © 2026</span>
+      </div>
     </div>
-
-    <form [formGroup]="loginForm" (ngSubmit)="submit()">
-
-      <!-- correo electronico -->
-      <div class="mb-3">
-        <label class="form-label">Correo</label>
-        <input
-          type="email"
-          class="form-control"
-          formControlName="email"
-          placeholder="admin@joyeria.com"
-        />
-
-        <div class="error-message"
-             *ngIf="loginForm.get('email')?.touched && loginForm.get('email')?.invalid">
-
-          <small *ngIf="loginForm.get('email')?.errors?.['required']">
-            El correo es obligatorio
-          </small>
-
-          <small *ngIf="loginForm.get('email')?.errors?.['email']">
-            El correo no es válido
-          </small>
-
-        </div>
-      </div>
-
-      <!-- contraseña -->
-      <div class="mb-4">
-        <label class="form-label">Contraseña</label>
-        <input
-          type="password"
-          class="form-control"
-          formControlName="password"
-          placeholder="••••••"
-        />
-
-        <div class="error-message"
-             *ngIf="loginForm.get('password')?.touched && loginForm.get('password')?.invalid">
-
-          <small *ngIf="loginForm.get('password')?.errors?.['required']">
-            La contraseña es obligatoria
-          </small>
-
-          <small *ngIf="loginForm.get('password')?.errors?.['minlength']">
-            Mínimo 6 caracteres
-          </small>
-
-        </div>
-      </div>
-
-      <button
-        type="submit"
-        class="btn btn-primary w-100"
-        [disabled]="loginForm.invalid">
-        Iniciar sesión
-      </button>
-
-      <!-- 🔐 ERROR DE CREDENCIALES -->
-      <div *ngIf="loginError" class="error-message text-center mt-3">
-        <small>Correo o contraseña incorrectos</small>
-      </div>
-
-    </form>
-
   </div>
 
+  <div class="login-image-column">
+    <div class="image-overlay">
+      <div class="quote-section">
+        <i class="fas fa-quote-left"></i>
+        <p>La elegancia no es darse cuenta, es recordada.</p>
+        <span class="author">- Lumina Premium Collection</span>
+      </div>
+    </div>
+  </div>
 </div>

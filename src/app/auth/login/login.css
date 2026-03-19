@@ -1,0 +1,233 @@
+/* --- Paleta de Colores --- */
+:root {
+  --bg-dark-total: #0d1117;  /* Negro ultra profundo para el login */
+  --bg-form: #161b22;       /* Fondo oscuro del contenedor del formulario */
+  --text-main: #ffffff;
+  --text-muted: #8b9bb4;
+  --gold-premium: #d4af37;  /* Dorado Joyería */
+  --gold-hover: #f1d56c;    /* Dorado claro para hovers */
+  --red-error: #ef4444;     /* Rojo para errores */
+  --border-color: #30363d;  /* Bordes sutiles */
+}
+
+/* --- Contenedor Principal (Split Screen) --- */
+.login-page-container {
+  display: flex;
+  min-height: 100vh;
+  background-color: var(--bg-dark-total);
+  color: var(--text-main);
+  font-family: 'Poppins', sans-serif; /* Asegúrate de tener esta fuente en index.html */
+}
+
+/* --- COLUMNA DEL FORMULARIO --- */
+.login-form-column {
+  flex: 1 0 45%; /* Ocupa el 45% del ancho */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem;
+  background-color: var(--bg-form);
+}
+
+.form-wrapper {
+  width: 100%;
+  max-width: 420px;
+}
+
+/* Sección de la Marca */
+.brand-section {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.login-logo {
+  max-width: 90px;
+  margin-bottom: 1rem;
+}
+
+.brand-section h1 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  margin: 0;
+  color: var(--gold-premium); /* Título en dorado */
+}
+
+.brand-section p {
+  color: var(--text-muted);
+  margin-top: 0.5rem;
+}
+
+/* Estilo de los Inputs */
+.pro-form .input-group {
+  margin-bottom: 2rem; /* Aumentamos el espacio entre campos */
+  width: 100%;
+}
+
+.pro-form label {
+ display: block;
+  margin-bottom: 0.8rem; /* Espacio constante bajo la etiqueta */
+  color: var(--text-main);
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-align: left;
+}
+
+.input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center; /* Centra el icono verticalmente respecto al input */
+  width: 100%;
+}
+
+.input-wrapper i {
+  position: absolute;
+  left: 1.25rem; /* Posición fija desde la izquierda */
+  color: var(--gold-premium); /* Cambié a dorado para que resalte más */
+  font-size: 1.1rem;
+  pointer-events: none; /* El icono no interfiere con el clic */
+  z-index: 2;
+}
+
+.input-wrapper input {
+  width: 100%;
+  padding: 1.1rem 1rem 1.1rem 3.5rem; /* El 3.5rem es sagrado para que el texto no pise el icono */
+  background-color: #0d1117;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  color: var(--text-main);
+  font-size: 1rem;
+  box-sizing: border-box; /* Evita que el padding ensanche el input */
+  transition: all 0.3s ease;
+}
+
+.input-wrapper input:focus {
+  outline: none;
+  border-color: var(--gold-premium);
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.15);
+}
+
+.input-wrapper input.input-error {
+  border-color: var(--red-error);
+}
+
+/* Botón Premium */
+.login-btn-premium {
+  width: 100%;
+  padding: 1.1rem;
+  background: linear-gradient(45deg, #d4af37, #f1d56c); /* Degradado dorado */
+  color: #0d1117 !important; /* Texto oscuro para contraste */
+  border: none;
+  border-radius: 10px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s;
+  margin-top: 1rem;
+}
+
+.login-btn-premium:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 20px rgba(212, 175, 55, 0.4);
+}
+
+.login-btn-premium:disabled {
+  background: var(--border-color);
+  color: var(--text-muted) !important;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Feedback de Error */
+.error-feedback {
+  color: var(--red-error);
+  background-color: rgba(239, 68, 68, 0.1);
+  padding: 0.8rem;
+  border-radius: 8px;
+  margin-bottom: 1.5rem;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Footer del Formulario */
+.form-footer {
+  text-align: center;
+  margin-top: 4rem;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.form-footer span {
+  display: block;
+  margin-top: 0.5rem;
+}
+
+/* --- COLUMNA DE LA IMAGEN (MARCA) --- */
+.login-image-column {
+  flex: 1 0 55%; 
+  /* Usamos un enlace directo a una imagen de reloj de lujo (Unsplash es mejor para enlaces directos) */
+  background-image: url('/assets/bg.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  position: relative;
+  min-height: 100vh;
+}
+
+/* El overlay DEBE ser semi-transparente para que la foto se vea */
+.image-overlay {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  /* El último número (0.4) es la clave: 0 es invisible, 1 es negro sólido */
+  background: rgba(13, 17, 23, 0.4); 
+  display: flex;
+  align-items: flex-end;
+  padding: 5rem;
+}
+
+.image-overlay {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background-color: rgba(13, 17, 23, 0.6); /* Capa oscura sobre la imagen */
+  display: flex;
+  align-items: flex-end; /* La frase va abajo */
+  padding: 5rem;
+}
+
+.quote-section {
+  max-width: 500px;
+}
+
+.quote-section i {
+  color: var(--gold-premium);
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.quote-section p {
+  font-size: 1.8rem;
+  font-weight: 500;
+  line-height: 1.4;
+  margin: 0;
+}
+
+.quote-section .author {
+  color: var(--gold-premium);
+  display: block;
+  margin-top: 1rem;
+  font-size: 1rem;
+}
+
+.input-error {
+  border: 1px solid #ef4444 !important;
+  outline: none;
+}
+
+.error-text {
+  color: #ef4444;
+  font-size: 0.8rem;
+  margin-top: 5px;
+  display: block;
+}

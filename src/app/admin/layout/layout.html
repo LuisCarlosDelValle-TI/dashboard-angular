@@ -1,25 +1,35 @@
 <div class="layout">
+  <aside class="sidebar">
+    <div class="sidebar-top">
+      <div class="logo-section">
+        <h2>Joytec</h2>
+        <span>Joyería Premium</span>
+      </div>
 
-  <!-- SIDEBAR -->
-  <div class="sidebar">
-    <div>
-      <h2>Panel Admin</h2>
-
-      <nav>
-        <a routerLink="/admin/dashboard" routerLinkActive="active">Dashboard</a>
-        <a routerLink="/admin/users" routerLinkActive="active">Usuarios</a>
-        <a routerLink="/admin/products" routerLinkActive="active">Productos</a>
-        <a routerLink="/admin/report" routerLinkActive="active">Reporte</a> <!-- ⭐ NUEVO -->
+      <nav class="nav-menu">
+        <a routerLink="/admin/dashboard" routerLinkActive="active" class="nav-link">
+          <i class="fas fa-chart-line"></i> Dashboard
+        </a>
+        <a routerLink="/admin/users" routerLinkActive="active" class="nav-link">
+          <i class="fas fa-users"></i> Usuarios
+        </a>
+        <a routerLink="/admin/products" routerLinkActive="active" class="nav-link">
+          <i class="fas fa-gem"></i> Productos
+        </a>
+        <a routerLink="/admin/report" routerLinkActive="active" class="nav-link">
+          <i class="fas fa-file-alt"></i> Reporte
+        </a>
       </nav>
     </div>
 
-    <button (click)="logout()">Cerrar sesión</button>
-  </div>
+    <div class="sidebar-footer">
+      <button class="logout-btn" (click)="logout()">
+        <i class="fas fa-sign-out-alt"></i> Cerrar sesión
+      </button>
+    </div>
+  </aside>
 
-  <!-- CONTENIDO -->
-  <div class="content">
-    <!-- AQUÍ SE CARGAN LAS VISTAS -->
+  <main class="content">
     <router-outlet></router-outlet>
-  </div>
-
+  </main>
 </div>
