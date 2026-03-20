@@ -1,0 +1,99 @@
+<div class="gestion-container">
+  <div class="header-section">
+    <h2>Entrada de Inventario (Compras)</h2>
+  </div>
+
+  <div class="pos-grid">
+    <div class="main-panel">
+      <div class="form-card">
+        <div class="horizontal-form">
+          <div class="input-box">
+            <label>Seleccionar Producto</label>
+            <select [(ngModel)]="productoSeleccionado">
+              <option [ngValue]="null" disabled>Buscar joya...</option>
+              <option *ngFor="let prod of productos" [ngValue]="prod">
+                {{ prod.nombre }} (Actual: {{ prod.stock }})
+              </option>
+            </select>
+          </div>
+          <div class="input-box" style="flex: 0.2;">
+            <label>Cantidad</label>
+            <input type="number" [(ngModel)]="cantidad" min="1">
+          </div>
+          <div class="input-box" style="flex: 0.3;">
+            <label>Costo Unitario ($)</label>
+            <input type="number" [(ngModel)]="costoUnitario" placeholder="0.00">
+          </div>
+          <button class="btn-add" (click)="agregarAlCarrito()">
+            <i class="fas fa-plus"></i> Añadir
+          </button>
+        </div>
+      </div>
+
+      <div class="table-card">
+        <table class="custom-table">
+          <thead>
+            <tr>
+              <th>Producto</th>
+              <th>Costo Unit.</th>
+              <th>Cantidad</th>
+              <th>Subtotal</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let item of carrito; let i = index">
+              <td>{{ item.nombre }}</td>
+              <td>{{ item.costo_unitario | currency:'USD' }}</td>
+              <td>{{ item.cantidad }}</td>
+              <td>{{ (item.cantidad * item.costo_unitario) | currency:'USD' }}</td>
+              <td>
+                <button class="btn-icon delete" (click)="quitarDelCarrito(i)">
+                  <i class="fas fa-trash"></i>
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="side-panel">
+      <div class="ticket-card">
+        <div class="ticket-header" style="background: linear-gradient(45deg, #3b82f6, #2563eb); color: white;">
+          <h3>INVERSIÓN TOTAL</h3>
+          <h1>{{ totalCompra | currency:'USD' }}</h1>
+        </div>
+        
+        <div class="ticket-body">
+          <div class="input-box" style="margin-bottom: 1.5rem;">
+            <label>Proveedor</label>
+            <select [(ngModel)]="idProveedor">
+              <option [value]="null" disabled>Seleccionar Proveedor...</option>
+              <option *ngFor="let prov of proveedores" [value]="prov.id_proveedor">
+                {{ prov.empresa }}
+              </option>
+            </select>
+          </div>
+
+          <div class="summary-section">
+            <div class="summary-row">
+              <span>Items a ingresar:</span>
+              <span>{{ carrito.length }}</span>
+            </div>
+            <div class="summary-row total-row">
+              <span>TOTAL COMPRA:</span>
+              <span>{{ totalCompra | currency:'USD' }}</span>
+            </div>
+          </div>
+
+          <button class="btn-vender" (click)="finalizarCompra()" 
+                  [disabled]="carrito.length === 0 || !idProveedor"
+                  style="background: #22c55e;">
+            CONFIRMAR ENTRADA
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

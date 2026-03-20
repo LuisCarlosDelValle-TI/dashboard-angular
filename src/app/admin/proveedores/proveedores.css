@@ -1,0 +1,121 @@
+/* 1. CONTENEDOR GENERAL */
+.gestion-container {
+  padding: 1rem;
+  font-family: 'Poppins', sans-serif;
+}
+
+.header-section h2 {
+  color: #d4af37;
+  margin-bottom: 1.5rem;
+  font-size: 1.8rem;
+}
+
+/* 2. ESTILO DEL FORMULARIO (SUPERIOR) */
+.form-card {
+  background-color: #1b2130;
+  padding: 1.5rem;
+  border-radius: 15px;
+  margin-bottom: 2rem;
+  border: 1px solid #2a3449;
+}
+
+.horizontal-form {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  flex-wrap: nowrap;
+}
+
+.input-box {
+  flex: 1;
+}
+
+.input-box input, .input-box select {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  background-color: #0d1117;
+  border: 1px solid #30363d;
+  border-radius: 10px;
+  color: #ffffff;
+  outline: none;
+}
+
+.input-box input:focus { border-color: #d4af37; }
+
+/* 3. ESTILO DE LA TABLA (EL QUE TE FALTABA) */
+.table-card {
+  background-color: #1b2130;
+  border-radius: 15px;
+  padding: 1rem;
+  border: 1px solid #2a3449;
+}
+
+.custom-table {
+  width: 100%;
+  border-collapse: collapse;
+  color: white;
+}
+
+.custom-table th {
+  text-align: left;
+  padding: 1.2rem;
+  border-bottom: 2px solid #2a3449;
+  color: #d4af37;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+}
+
+.custom-table td {
+  padding: 1.2rem;
+  border-bottom: 1px solid #2a3449;
+}
+
+/* BADGES DE ROL */
+.role-badge {
+  padding: 0.4rem 0.8rem;
+  border-radius: 8px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.role-badge.dueño { 
+  background: rgba(212, 175, 55, 0.2); 
+  color: #d4af37; 
+  border: 1px solid rgba(212, 175, 55, 0.3);
+}
+
+.role-badge.empleado { 
+  background: rgba(59, 130, 246, 0.2); 
+  color: #3b82f6; 
+  border: 1px solid rgba(59, 130, 246, 0.3);
+}
+
+/* BOTONES */
+.btn-add {
+  background: linear-gradient(45deg, #d4af37, #f1d56c);
+  color: #0d1117;
+  border: none;
+  padding: 0.8rem 1.5rem;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+}
+
+.btn-icon {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.1rem;
+  transition: 0.2s;
+}
+
+.btn-icon.edit { color: #8b9bb4; }
+.btn-icon.delete { color: #ef4444; }
+.btn-icon:hover { transform: scale(1.2); }
