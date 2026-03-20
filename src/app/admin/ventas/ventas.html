@@ -1,0 +1,120 @@
+<div class="gestion-container">
+  <div class="header-section">
+    <h2>Punto de Venta</h2>
+  </div>
+
+  <div class="pos-grid">
+    <div class="main-panel">
+      <div class="form-card">
+        <div class="horizontal-form">
+          <div class="input-box">
+            <label>Producto</label>
+            <select [(ngModel)]="productoSeleccionado" (change)="actualizarPrecio()">
+              <option [ngValue]="null" disabled>Buscar por nombre...</option>
+              <option *ngFor="let prod of productos" [ngValue]="prod">
+                {{ prod.nombre }} (Stock: {{ prod.stock }})
+              </option>
+            </select>
+          </div>
+          <div class="input-box" style="flex: 0.2;">
+            <label>Cantidad</label>
+            <input type="number" [(ngModel)]="cantidad" min="1">
+          </div>
+          <button class="btn-add" (click)="agregarAlCarrito()">
+            <i class="fas fa-cart-plus"></i> Agregar
+          </button>
+        </div>
+      </div>
+
+      <div class="table-card">
+        <table class="custom-table">
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th>Precio</th>
+              <th>Cantidad</th>
+              <th>Subtotal</th>
+              <th style="text-align: center;">Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let item of carrito; let i = index">
+              <td>{{ item.nombre }}</td>
+              <td>{{ item.precio_unitario | currency:'USD' }}</td>
+              <td>
+                <div class="qty-controls">
+                  <button (click)="cambiarCantidad(i, -1)">-</button>
+                  <span>{{ item.cantidad }}</span>
+                  <button (click)="cambiarCantidad(i, 1)">+</button>
+                </div>
+              </td>
+              <td>{{ (item.cantidad * item.precio_unitario) | currency:'USD' }}</td>
+              <td class="actions" style="justify-content: center;">
+                <button class="btn-icon delete" (click)="quitarDelCarrito(i)">
+                  <i class="fas fa-trash"></i>
+                </button>
+              </td>
+            </tr>
+            <tr *ngIf="carrito.length === 0">
+              <td colspan="5" style="text-align: center; padding: 3rem; color: #666;">
+                El carrito está vacío. Agrega productos para comenzar.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="side-panel">
+      <div class="ticket-card">
+        <div class="ticket-header">
+          <h3>TOTAL A COBRAR</h3>
+          <h1>{{ totalVenta | currency:'USD' }}</h1>
+        </div>
+        
+        <div class="ticket-body">
+          <div class="input-box" style="margin-bottom: 1rem;">
+            <label>Cliente</label>
+            <input type="text" [(ngModel)]="clienteNombre" placeholder="Nombre del cliente">
+          </div>
+
+          <div class="input-box" style="margin-bottom: 1.5rem;">
+            <label>Efectivo Recibido ($)</label>
+            <input type="number" [(ngModel)]="efectivoRecibido" (input)="calcularCambio()" placeholder="0.00" style="color: #22c55e; font-weight: bold; font-size: 1.2rem;">
+          </div>
+
+          <div class="summary-section">
+            <div class="summary-row">
+              <span>Subtotal:</span>
+              <span>{{ totalVenta | currency:'USD' }}</span>
+            </div>
+            
+            <div class="summary-row" [style.color]="cambio < 0 ? '#ef4444' : '#22c55e'">
+              <span>Cambio:</span>
+              <span style="font-weight: bold;">{{ cambio | currency:'USD' }}</span>
+            </div>
+
+            <div class="summary-row total-row">
+              <span>TOTAL:</span>
+              <span>{{ totalVenta | currency:'USD' }}</span>
+            </div>
+          </div>
+
+          <button class="btn-vender" 
+                  (click)="finalizarVenta()" 
+                  [disabled]="carrito.length === 0 || cambio < 0"
+                  [style.background]="cambio < 0 ? '#2a3449' : '#3b82f6'">
+            {{ cambio < 0 ? 'PAGO INSUFICIENTE' : 'FINALIZAR VENTA' }}
+          </button>
+          
+          <div class="cart-footer">
+            <span>{{ carrito.length }} items en el carrito</span>
+            <button class="btn-icon delete" (click)="vaciarCarrito()" title="Vaciar carrito">
+              <i class="fas fa-trash-alt"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

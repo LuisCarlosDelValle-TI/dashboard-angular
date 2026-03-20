@@ -1,0 +1,182 @@
+/* 1. ESTRUCTURA PRINCIPAL */
+.gestion-container {
+  padding: 1rem;
+  font-family: 'Poppins', sans-serif;
+  color: white;
+}
+
+.header-section h2 {
+  color: #d4af37;
+  margin-bottom: 1.5rem;
+  font-size: 1.8rem;
+}
+
+.pos-grid {
+  display: grid;
+  grid-template-columns: 1fr 380px; /* Espacio para el ticket a la derecha */
+  gap: 1.5rem;
+  align-items: start;
+}
+
+/* 2. PANELES Y TARJETAS (Respetando tus colores) */
+.form-card, .table-card, .ticket-card {
+  background-color: #1b2130;
+  border-radius: 15px;
+  border: 1px solid #2a3449;
+}
+
+.form-card { padding: 1.5rem; margin-bottom: 1rem; }
+.table-card { padding: 1rem; min-height: 400px; }
+
+/* 3. INPUTS Y SELECTS (Iguales a Usuarios/Productos) */
+.horizontal-form {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-end;
+}
+
+.input-box { flex: 1; }
+.input-box label { 
+  display: block; 
+  color: #d4af37; 
+  font-size: 0.8rem; 
+  margin-bottom: 5px; 
+  text-transform: uppercase;
+}
+
+.input-box input, .input-box select {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  background-color: #0d1117;
+  border: 1px solid #30363d;
+  border-radius: 10px;
+  color: #ffffff;
+  outline: none;
+}
+
+.input-box input:focus { border-color: #d4af37; }
+
+/* 4. TABLA DE CARRITO */
+.custom-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.custom-table th {
+  text-align: left;
+  padding: 1.2rem;
+  border-bottom: 2px solid #2a3449;
+  color: #d4af37;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+}
+
+.custom-table td {
+  padding: 1.2rem;
+  border-bottom: 1px solid #2a3449;
+  vertical-align: middle;
+}
+
+/* 5. DISEÑO DEL TICKET (COLUMNA DERECHA) */
+.ticket-card {
+  position: sticky;
+  top: 1rem;
+  overflow: hidden;
+}
+
+.ticket-header {
+  background: linear-gradient(45deg, #d4af37, #f1d56c);
+  padding: 2rem 1rem;
+  text-align: center;
+  color: #0d1117;
+  /* Efecto de zigzag en la parte inferior */
+  clip-path: polygon(0% 0%, 100% 0%, 100% 95%, 95% 100%, 90% 95%, 85% 100%, 80% 95%, 75% 100%, 70% 95%, 65% 100%, 60% 95%, 55% 100%, 50% 95%, 45% 100%, 40% 95%, 35% 100%, 30% 95%, 25% 100%, 20% 95%, 15% 100%, 10% 95%, 5% 100%, 0% 95%);
+}
+
+.ticket-header h3 { font-size: 0.9rem; margin: 0; text-transform: uppercase; opacity: 0.8; }
+.ticket-header h1 { font-size: 2.8rem; margin: 0; font-weight: 800; }
+
+.ticket-body { padding: 1.5rem; }
+
+.summary-section {
+  margin: 1.5rem 0;
+  border-top: 1px dashed #30363d;
+  padding-top: 1rem;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.8rem;
+  font-size: 0.9rem;
+  color: #8b9bb4;
+}
+
+.total-row {
+  color: #d4af37;
+  font-weight: 700;
+  font-size: 1.2rem;
+  border-top: 1px solid #2a3449;
+  padding-top: 10px;
+}
+
+/* 6. BOTONES */
+.btn-add {
+  background: linear-gradient(45deg, #d4af37, #f1d56c);
+  color: #0d1117;
+  border: none;
+  padding: 0.9rem 1.5rem;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-vender {
+  width: 100%;
+  padding: 1.2rem;
+  background-color: #3b82f6; /* Azul funcional como tu imagen guía */
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn-vender:hover:not(:disabled) { background-color: #2563eb; transform: translateY(-2px); }
+.btn-vender:disabled { background-color: #2a3449; color: #666; cursor: not-allowed; }
+
+/* 7. CONTROLES DE CANTIDAD */
+.qty-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #0d1117;
+  width: fit-content;
+  padding: 5px 10px;
+  border-radius: 8px;
+  border: 1px solid #30363d;
+}
+
+.qty-controls button {
+  background: none;
+  border: none;
+  color: #d4af37;
+  font-size: 1.2rem;
+  font-weight: bold;
+  cursor: pointer;
+  padding: 0 5px;
+}
+
+.cart-footer {
+  margin-top: 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #666;
+  font-size: 0.8rem;
+}
+
+.btn-icon.delete { color: #ef4444; }

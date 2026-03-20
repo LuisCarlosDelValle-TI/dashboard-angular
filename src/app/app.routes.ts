@@ -8,6 +8,7 @@ import { LayoutComponent } from './admin/layout/layout';
 
 // Admin pages
 import { DashboardComponent } from './admin/dashboard/dashboard';
+import { VentasComponent } from './admin/ventas/ventas';
 import { UsersComponent } from './admin/users/users';
 import { ProductsComponent } from './admin/products/products';
 import { ReportComponent } from './admin/report/report'; // ⭐ NUEVO
@@ -23,6 +24,7 @@ export const routes: Routes = [
     component: LayoutComponent,
     children: [
       { path: 'dashboard', component: DashboardComponent },
+      { path: 'ventas', component: VentasComponent },
       { path: 'users', component: UsersComponent },
       { path: 'products', component: ProductsComponent },
       { path: 'report', component: ReportComponent }, // ⭐ NUEVA RUTA
