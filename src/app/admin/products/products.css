@@ -1,96 +1,95 @@
-/* ===== FONDO GENERAL ===== */
-body {
-  background-color: #f8f5f2;
+.gestion-container {
+  padding: 1rem;
   font-family: 'Poppins', sans-serif;
-  color: #5a4a42;
 }
 
-/* ===== TÍTULO ===== */
-h2 {
-  color: #d8a7b1;
-  font-weight: 600;
-  letter-spacing: 1px;
+.header-section h2 {
+  color: #d4af37;
+  margin-bottom: 1.5rem;
+  font-size: 1.8rem;
 }
 
-/* ===== CARD ===== */
-.card {
-  background-color: #ffffff;
-  border: 1px solid #eee;
+.form-card {
+  background-color: #1b2130;
+  padding: 1.5rem;
   border-radius: 15px;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+  margin-bottom: 2rem;
+  border: 1px solid #2a3449;
 }
 
-/* ===== INPUTS ===== */
-.form-control,
-.form-select {
+.horizontal-form {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.input-box {
+  flex: 1;
+}
+
+.input-box input, .input-box select {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  background-color: #0d1117;
+  border: 1px solid #30363d;
   border-radius: 10px;
-  border: 1px solid #ddd;
+  color: #ffffff;
+  outline: none;
 }
 
-.form-control:focus,
-.form-select:focus {
-  border-color: #d8a7b1;
-  box-shadow: 0 0 6px rgba(216, 167, 177, 0.4);
+.input-box input:focus { border-color: #d4af37; }
+
+.table-card {
+  background-color: #1b2130;
+  border-radius: 15px;
+  padding: 1rem;
+  border: 1px solid #2a3449;
 }
 
-/* ===== BOTONES ===== */
-.btn-primary {
-  background-color: #d8a7b1;
-  border: none;
-  color: white;
-  font-weight: 500;
-}
-
-.btn-primary:hover {
-  background-color: #c48c99;
-}
-
-.btn-success {
-  background-color: #a8d5ba;
-  border: none;
-  color: #2f4f4f;
-}
-
-.btn-warning {
-  background-color: #c7d3dd;
-  border: none;
-  color: #2f4f4f;
-}
-
-.btn-danger {
-  background-color: #f4a6a6;
-  border: none;
+.custom-table {
+  width: 100%;
+  border-collapse: collapse;
   color: white;
 }
 
-/* ===== TABLA ===== */
-.table {
-  background-color: white;
+.custom-table th {
+  text-align: left;
+  padding: 1.2rem;
+  border-bottom: 2px solid #2a3449;
+  color: #d4af37;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+}
+
+.custom-table td {
+  padding: 1.2rem;
+  border-bottom: 1px solid #2a3449;
+}
+
+.role-badge {
+  padding: 0.4rem 0.8rem;
+  border-radius: 8px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.role-badge.dueño { background: rgba(212, 175, 55, 0.2); color: #d4af37; border: 1px solid rgba(212, 175, 55, 0.3); }
+.role-badge.empleado { background: rgba(59, 130, 246, 0.2); color: #3b82f6; border: 1px solid rgba(59, 130, 246, 0.3); }
+.role-badge.delete-badge { background: rgba(239, 68, 68, 0.2); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.3); }
+
+.btn-add {
+  background: linear-gradient(45deg, #d4af37, #f1d56c);
+  color: #0d1117;
+  border: none;
+  padding: 0.8rem 1.5rem;
   border-radius: 10px;
-  overflow: hidden;
+  font-weight: 700;
+  cursor: pointer;
 }
 
-.table thead {
-  background-color: #f0e6e8;
-  color: #5a4a42;
-}
-
-.table-hover tbody tr:hover {
-  background-color: #fdf2f4;
-}
-
-/* ===== BADGES ===== */
-.badge.bg-success {
-  background-color: #a8d5ba !important;
-  color: #2f4f4f;
-}
-
-.badge.bg-danger {
-  background-color: #f4a6a6 !important;
-}
-
-/* ===== IMÁGENES ===== */
-img {
-  border-radius: 10px;
-  border: 2px solid #f0e6e8;
-}
+.actions { display: flex; gap: 10px; }
+.btn-icon { background: none; border: none; cursor: pointer; font-size: 1.1rem; transition: 0.2s; }
+.btn-icon.edit { color: #8b9bb4; }
+.btn-icon.delete { color: #ef4444; }
+.btn-icon:hover { transform: scale(1.2); }
