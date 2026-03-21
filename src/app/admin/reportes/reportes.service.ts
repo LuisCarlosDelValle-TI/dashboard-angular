@@ -12,17 +12,19 @@ export class ReportesService {
 
   constructor(private http: HttpClient) {}
 
-  // Para el Dashboard (los cuadritos de arriba con dinero y stock)
+ 
   getDashboardStats(): Observable<any> {
     return this.http.get(this.dashUrl);
   }
 
-  // Para la lista de ventas
+ 
   getVentas(): Observable<any> {
     return this.http.get(this.salesUrl);
   }
 
   getDetalleVenta(id: number): Observable<any> {
-    return this.http.get(`${this.salesUrl}/${id}`);
+    const url = `${environment.apiUrl}/ventas/${id}`;
+  console.log('Llamando a:', url); 
+  return this.http.get(url);
   }
 }
