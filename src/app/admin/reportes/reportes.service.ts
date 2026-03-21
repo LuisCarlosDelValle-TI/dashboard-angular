@@ -14,7 +14,6 @@ export class ReportesService {
   }
 
   getDetalleVenta(id: any): Observable<any> {
-    // La diagonal / es vital para que Render encuentre el ID
     return this.http.get(`${this.salesUrl}/${id}`);
   }
 }

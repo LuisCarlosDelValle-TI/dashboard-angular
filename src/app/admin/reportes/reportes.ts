@@ -16,24 +16,26 @@ export class ReportesComponent implements OnInit {
   constructor(private reportesService: ReportesService, private cdr: ChangeDetectorRef) {}
 
   ngOnInit(): void {
+    // Solo cargamos la lista general
     this.cargarVentas();
   }
 
   cargarVentas() {
     this.reportesService.getVentas().subscribe({
       next: (data: any) => {
-        // REGLA DE ORO: Si data no es array, buscamos dentro o dejamos vacío
+        // Aseguramos que data sea array para que la tabla no se rompa
         this.ventas = Array.isArray(data) ? data : (data.ventas || []);
         this.cdr.detectChanges();
       },
       error: (err) => {
         console.error('Error en Render:', err);
-        this.ventas = []; // Evita que se quede bloqueado
+        this.ventas = [];
       }
     });
   }
 
   verDetalle(venta: any) {
+    // Sacamos el ID puro
     const id = venta.id_venta || venta.id;
     if (!id) return;
 
@@ -47,7 +49,7 @@ export class ReportesComponent implements OnInit {
         
         lista.forEach((item: any) => {
           html += `<tr style="color: #fff; font-size: 0.9rem; border-bottom: 1px solid #2a3449;">
-            <td style="padding: 10px 0;">${item.producto || item.nombre || 'Producto'}</td>
+            <td style="padding: 8px 0;">${item.producto || item.nombre || 'Producto'}</td>
             <td>${item.cantidad}</td>
             <td>$${item.subtotal}</td>
           </tr>`;
@@ -62,7 +64,7 @@ export class ReportesComponent implements OnInit {
           confirmButtonColor: '#d4af37'
         });
       },
-      error: () => Swal.fire('Error', 'No se pudo cargar el ticket de Render', 'error')
+      error: () => Swal.fire('Error', 'No se pudo cargar el detalle', 'error')
     });
   }
 }
