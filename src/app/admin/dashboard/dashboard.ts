@@ -2,6 +2,7 @@ import { Component, OnInit, ChangeDetectorRef, AfterViewInit } from '@angular/co
 import { HttpClient } from '@angular/common/http';
 import { CommonModule } from '@angular/common';
 import Chart from 'chart.js/auto';
+import { environment } from '../../../environments/environment';
 
 @Component({
   selector: 'app-dashboard',
@@ -58,7 +59,7 @@ export class DashboardComponent implements OnInit {
   }
 
   cargarEstadisticas() {
-    this.http.get<any>('http://localhost:3000/api/dashboard').subscribe({
+    this.http.get<any>(`${environment.apiUrl}/dashboard`).subscribe({
       next: (data) => {
         this.ventasHoy = data.ventasHoy;
         this.transacciones = data.transacciones;
