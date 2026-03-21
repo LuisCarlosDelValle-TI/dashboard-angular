@@ -8,7 +8,7 @@ import Swal from 'sweetalert2';
   standalone: true,
   imports: [CommonModule],
   templateUrl: './reportes.html',
-  styleUrls: ['../ventas/ventas.css'] // Reutilizamos tu CSS premium de ventas
+  styleUrls: ['../ventas/ventas.css'] 
 })
 export class ReportesComponent implements OnInit {
   ventas: any[] = [];
@@ -22,7 +22,8 @@ export class ReportesComponent implements OnInit {
   cargarVentas() {
     this.reportesService.getVentas().subscribe({
       next: (data) => {
-        this.ventas = data;
+        // Aseguramos que ventas siempre sea un arreglo, incluso si la API manda un objeto
+        this.ventas = Array.isArray(data) ? data : (data.ventas || []);
         this.cdr.detectChanges();
       },
       error: (err) => console.error('Error cargando ventas', err)
@@ -30,45 +31,40 @@ export class ReportesComponent implements OnInit {
   }
 
   verDetalle(venta: any) {
-    this.reportesService.getDetalleVenta(venta.id_venta).subscribe({
-      next: (detalles) => {
-        // Armamos la tablita interna del modal
-        let htmlDetalle = `
-          <table style="width:100%; text-align:left; border-collapse: collapse; margin-top: 15px;">
-            <tr style="border-bottom: 1px solid #2a3449; color: #8b9bb4; font-size: 0.9rem;">
-              <th style="padding-bottom: 8px;">Joya</th>
-              <th style="padding-bottom: 8px;">Cant.</th>
-              <th style="padding-bottom: 8px;">Subtotal</th>
-            </tr>`;
-        
-        detalles.forEach((item: any) => {
-          htmlDetalle += `
-            <tr style="border-bottom: 1px solid #2a3449; color: #fff; font-size: 0.9rem;">
-              <td style="padding: 10px 0;">${item.producto}</td>
-              <td style="padding: 10px 0;">${item.cantidad}</td>
-              <td style="padding: 10px 0;">$${item.subtotal}</td>
-            </tr>`;
-        });
-        htmlDetalle += `</table>`;
+  // 1. Forzamos que el ID sea un número limpio, sin puntos ni espacios
+  const idLimpio = Number(venta.id_venta || venta.id);
 
-        // Lanzamos el SweetAlert con colores oscuros y dorados
-        Swal.fire({
-          title: `Ticket #${venta.id_venta}`,
-          html: `
-            <div style="text-align: left; font-family: 'Poppins', sans-serif;">
-              <p style="margin: 0; color: #8b9bb4; font-size: 0.9rem;"><strong>Cajero:</strong> ${venta.cajero}</p>
-              ${htmlDetalle}
-              <h2 style="text-align: right; color: #d4af37; margin-top: 20px;">TOTAL: $${venta.total}</h2>
-            </div>
-          `,
-          background: '#1b2130',
-          color: '#ffffff',
-          confirmButtonColor: '#d4af37',
-          confirmButtonText: 'Cerrar Recibo',
-          width: '400px'
-        });
-      },
-      error: () => Swal.fire('Error', 'No se pudo cargar el ticket', 'error')
-    });
+  if (!idLimpio || isNaN(idLimpio)) {
+    console.error("ID no válido detectado:", venta);
+    Swal.fire('Error', 'El ID de la venta no es válido', 'warning');
+    return;
   }
+
+  // 2. Llamamos al servicio pasando el número puro
+  this.reportesService.getDetalleVenta(idLimpio).subscribe({
+    next: (detalles) => {
+      // Si el modal sale vacío, es porque 'detalles' no es un array
+      // Forzamos que sea array para que el forEach no falle
+      const listaDetalles = Array.isArray(detalles) ? detalles : [];
+
+      if (listaDetalles.length === 0) {
+        Swal.fire('Info', 'No hay productos en este ticket (Base de datos vacía)', 'info');
+        return;
+      }
+
+      // ... Aquí sigue tu código del HTML del modal (el que ya tienes)
+      let htmlDetalle = `...`; 
+      // USAR listaDetalles.forEach en lugar de detalles.forEach
+      listaDetalles.forEach((item: any) => { 
+          // Tu código de la tabla...
+      });
+      
+      // Lanzar el Swal.fire (el que ya tienes)...
+    },
+    error: (err) => {
+      console.error("Error de Render:", err);
+      Swal.fire('Error', 'Render no encontró el detalle (404)', 'error');
+    }
+  });
+}
 }

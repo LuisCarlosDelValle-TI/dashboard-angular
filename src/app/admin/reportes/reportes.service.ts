@@ -5,26 +5,21 @@ import { Observable } from 'rxjs';
 
 @Injectable({ providedIn: 'root' })
 export class ReportesService {
-  // Definimos la ruta base de ventas aquí arriba
   private salesUrl = `${environment.apiUrl}/ventas`;
-  // Si tienes una ruta para los totales del dashboard, ponla aquí:
   private dashUrl = `${environment.apiUrl}/dashboard`; 
 
   constructor(private http: HttpClient) {}
 
- 
   getDashboardStats(): Observable<any> {
     return this.http.get(this.dashUrl);
   }
 
- 
   getVentas(): Observable<any> {
     return this.http.get(this.salesUrl);
   }
 
-  getDetalleVenta(id: number): Observable<any> {
-    const url = `${environment.apiUrl}/ventas/${id}`;
-  console.log('Llamando a:', url); 
-  return this.http.get(url);
+  getDetalleVenta(id: number | string): Observable<any> {
+    // IMPORTANTE: Aquí va la diagonal para que no se pegue el ID a la palabra ventas
+    return this.http.get(`${this.salesUrl}/${id}`);
   }
 }
