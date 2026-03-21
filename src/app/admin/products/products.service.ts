@@ -1,13 +1,16 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
+// 1. IMPORTA EL ENVIRONMENT (Asegúrate que la ruta de puntos llegue a src/environments)
+import { environment } from './../../../environments/environment'; 
 
 @Injectable({
   providedIn: 'root'
 })
 export class ProductsService {
-  private apiUrl = 'http://localhost:3000/api/productos';
-  private catUrl = 'http://localhost:3000/api/categorias'; // Asumo que tienes esta ruta
+  // 2. USA LA VARIABLE DEL ENVIRONMENT
+  private apiUrl = `${environment.apiUrl}/productos`;
+  private catUrl = `${environment.apiUrl}/categorias`; 
 
   constructor(private http: HttpClient) { }
 
@@ -23,6 +26,7 @@ export class ProductsService {
     return this.http.post(this.apiUrl, productData);
   }
 
+  // AQUÍ YA NO NECESITAS localhost, USAS LA VARIABLE apiUrl
   updateProduct(id: number, productData: any): Observable<any> {
     return this.http.put(`${this.apiUrl}/${id}`, productData);
   }
