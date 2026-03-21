@@ -1,5 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef, AfterViewInit } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
 import { CommonModule } from '@angular/common';
+import Chart from 'chart.js/auto';
 
 @Component({
   selector: 'app-dashboard',
@@ -8,15 +10,97 @@ import { CommonModule } from '@angular/common';
   templateUrl: './dashboard.html',
   styleUrls: ['./dashboard.css']
 })
-export class DashboardComponent {
+export class DashboardComponent implements OnInit {
+  ventasHoy: number = 0;
+  transacciones: number = 0;
+  stockTotal: number = 0;
+  clientesNuevos: number = 0;
 
-  // EXISTENTES
-  totalUsers = 10;
-  totalProducts = 5;
+  chartLineal: any;
+  chartDona: any;
 
-  // 🔥 NUEVO – VENTAS
-  salesToday = 3500;      // Ventas del día
-  salesMonth = 48200;     // Ventas del mes
-  productsSold = 96;      // Productos vendidos
+  constructor(private http: HttpClient, private cdr: ChangeDetectorRef) {}
 
+  ngOnInit(): void {
+    this.cargarEstadisticas();
+  }
+
+  cargarEstadisticas() {
+    this.http.get<any>('http://localhost:3000/api/dashboard').subscribe({
+      next: (data) => {
+        this.ventasHoy = data.ventasHoy;
+        this.transacciones = data.transacciones;
+        this.stockTotal = data.stockTotal;
+        this.clientesNuevos = data.clientesNuevos;
+        this.cdr.detectChanges(); 
+        
+        // Llamamos a las gráficas una vez que tenemos la data
+        this.renderizarGraficaVentas(data.graficaVentas);
+        this.renderizarGraficaCategorias(data.graficaCategorias);
+      },
+      error: (err) => console.error('Error cargando dashboard', err)
+    });
+  }
+
+  renderizarGraficaVentas(datosVentas: any[]) {
+    const labels = datosVentas.map(d => d.dia.trim());
+    const data = datosVentas.map(d => parseFloat(d.total));
+
+    const canvas = document.getElementById('lineChart') as HTMLCanvasElement;
+    if (this.chartLineal) this.chartLineal.destroy(); // Evita que se encimen si recargas
+
+    this.chartLineal = new Chart(canvas, {
+      type: 'line',
+      data: {
+        labels: labels.length ? labels : ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'],
+        datasets: [{
+          label: 'Ventas ($)',
+          data: data.length ? data : [0, 0, 0, 0, 0, 0, 0], // Valores por defecto si no hay ventas aún
+          borderColor: '#d4af37', // Tu dorado premium
+          backgroundColor: 'rgba(212, 175, 55, 0.2)',
+          borderWidth: 2,
+          tension: 0.4, // Curva suave
+          fill: true
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          y: { grid: { color: '#2a3449' }, ticks: { color: '#8b9bb4' } },
+          x: { grid: { display: false }, ticks: { color: '#8b9bb4' } }
+        }
+      }
+    });
+  }
+
+  renderizarGraficaCategorias(datosCat: any[]) {
+    const labels = datosCat.map(d => d.nombre);
+    const data = datosCat.map(d => parseInt(d.total));
+
+    const canvas = document.getElementById('pieChart') as HTMLCanvasElement;
+    if (this.chartDona) this.chartDona.destroy();
+
+    this.chartDona = new Chart(canvas, {
+      type: 'doughnut',
+      data: {
+        labels: labels.length ? labels : ['Sin Categorías'],
+        datasets: [{
+          data: data.length ? data : [1],
+          backgroundColor: ['#d4af37', '#3b82f6', '#a855f7', '#22c55e', '#ef4444'],
+          borderWidth: 0,
+          hoverOffset: 4
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        cutout: '75%', // Grosor de la dona
+        plugins: {
+          legend: { position: 'bottom', labels: { color: '#8b9bb4', padding: 20 } }
+        }
+      }
+    });
+  }
 }

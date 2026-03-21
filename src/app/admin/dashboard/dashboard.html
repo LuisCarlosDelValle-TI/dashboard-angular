@@ -21,47 +21,47 @@
     <div class="stat-card money">
       <div class="card-header">
         <div class="icon-box"><i class="fas fa-dollar-sign"></i></div>
-        <span class="trend up"><i class="fas fa-arrow-up"></i> 12.5%</span>
+        <span class="trend up"><i class="fas fa-arrow-up"></i> Hoy</span>
       </div>
       <div class="card-body">
         <small>Ventas Hoy</small>
-        <h2>$15,200</h2> <span class="comparison">vs $12,500 ayer</span>
+        <h2>{{ ventasHoy | currency:'USD' }}</h2>
       </div>
     </div>
 
     <div class="stat-card trans">
       <div class="card-header">
         <div class="icon-box"><i class="fas fa-shopping-cart"></i></div>
-        <span class="trend up"><i class="fas fa-arrow-up"></i> 8.2%</span>
+        <span class="trend up"><i class="fas fa-arrow-up"></i> Total</span>
       </div>
       <div class="card-body">
         <small>Transacciones</small>
-        <h2>15</h2>
-        <span class="comparison">Promedio: $1,013</span>
+        <h2>{{ transacciones }}</h2>
+        <span class="comparison">Tickets registrados</span>
       </div>
     </div>
 
     <div class="stat-card stock">
       <div class="card-header">
         <div class="icon-box"><i class="fas fa-gem"></i></div>
-        <span class="trend down"><i class="fas fa-arrow-down"></i> 2.4%</span>
+        <span class="trend down"><i class="fas fa-arrow-down"></i> Inv.</span>
       </div>
       <div class="card-body">
         <small>Stock Total</small>
-        <h2>342</h2>
-        <span class="comparison">12 piezas bajas</span>
+        <h2>{{ stockTotal }}</h2>
+        <span class="comparison">Piezas en bodega</span>
       </div>
     </div>
 
     <div class="stat-card clients">
       <div class="card-header">
         <div class="icon-box"><i class="fas fa-users"></i></div>
-        <span class="trend up"><i class="fas fa-arrow-up"></i> 5.7%</span>
+        <span class="trend up"><i class="fas fa-arrow-up"></i> Sist.</span>
       </div>
       <div class="card-body">
-        <small>Clientes Nuevos</small>
-        <h2>8</h2>
-        <span class="comparison">Este mes: 15</span>
+        <small>Usuarios / Clientes</small>
+        <h2>{{ clientesNuevos }}</h2>
+        <span class="comparison">Registrados</span>
       </div>
     </div>
   </section>
@@ -69,30 +69,17 @@
   <section class="main-content-grid">
     <div class="content-card chart-card">
       <div class="card-header-main">
-        <h3>Tendencia de Ventas</h3>
-        <div class="filter-btns">
-          <button class="active">Mensual</button>
-          <button>Semanal</button>
-        </div>
+        <h3>Tendencia de Ventas (Últimos 7 días)</h3>
       </div>
-      <div class="chart-placeholder">
-        <p>Espacio para Gráfica de Ventas del Mes</p>
-        <div class="legend">
-          <span><i class="dot gold"></i> Ventas 2026</span>
-          <span><i class="dot gray"></i> Ventas 2025</span>
-        </div>
+      <div style="position: relative; height: 300px; width: 100%; margin-top: 1rem;">
+        <canvas id="lineChart"></canvas>
       </div>
     </div>
 
     <div class="content-card pie-card">
-      <h3>Ventas por Categoría</h3>
-      <div class="pie-placeholder">
-        <div class="fake-pie"></div>
-        <ul class="pie-legend">
-          <li><span class="dot gold"></span> Anillos <strong>35%</strong></li>
-          <li><span class="dot blue"></span> Collares <strong>28%</strong></li>
-          <li><span class="dot purple"></span> Pulseras <strong>22%</strong></li>
-        </ul>
+      <h3 style="text-align: center; margin-bottom: 1.5rem;">Productos por Categoría</h3>
+      <div style="position: relative; height: 250px; width: 100%;">
+        <canvas id="pieChart"></canvas>
       </div>
     </div>
   </section>
