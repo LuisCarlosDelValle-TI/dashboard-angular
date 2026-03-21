@@ -11,18 +11,50 @@ import Chart from 'chart.js/auto';
   styleUrls: ['./dashboard.css']
 })
 export class DashboardComponent implements OnInit {
+  // Estadísticas
   ventasHoy: number = 0;
   transacciones: number = 0;
   stockTotal: number = 0;
   clientesNuevos: number = 0;
 
+  // Gráficas
   chartLineal: any;
   chartDona: any;
+
+  // --- VARIABLES DE USUARIO DINÁMICO ---
+  nombreUsuario: string = 'Usuario';
+  rolUsuario: string = 'Rol';
+  iniciales: string = 'US';
 
   constructor(private http: HttpClient, private cdr: ChangeDetectorRef) {}
 
   ngOnInit(): void {
-    this.cargarEstadisticas();
+    this.cargarUsuario(); // 1. Primero cargamos quién inició sesión
+    this.cargarEstadisticas(); // 2. Luego cargamos los números y gráficas
+  }
+
+  // --- FUNCIÓN QUE LEE LA SESIÓN ---
+ // --- FUNCIÓN QUE LEE LA SESIÓN (CORREGIDA) ---
+  cargarUsuario() {
+    // Leemos los datos sueltos que guardaste en el login.ts
+    const nombreGuardado = localStorage.getItem('nombre'); 
+    const rolGuardado = localStorage.getItem('rol'); 
+    
+    if (nombreGuardado) {
+      this.nombreUsuario = nombreGuardado;
+      this.rolUsuario = rolGuardado || 'Usuario'; // Por si acaso no hay rol
+      
+      // Magia para sacar las iniciales (Ej: Luis Carlos -> LC)
+      const partesNombre = this.nombreUsuario.split(' ').filter(n => n.length > 0);
+      
+      if (partesNombre.length >= 2) {
+        this.iniciales = partesNombre[0][0] + partesNombre[1][0]; // Toma la primera letra de las primeras dos palabras
+      } else if (partesNombre.length === 1) {
+        this.iniciales = partesNombre[0].substring(0, 2); // Si solo tiene un nombre, toma las 2 primeras letras
+      }
+      
+      this.iniciales = this.iniciales.toUpperCase();
+    }
   }
 
   cargarEstadisticas() {

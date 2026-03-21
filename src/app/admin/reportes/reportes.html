@@ -1,0 +1,37 @@
+<div class="gestion-container">
+  <div class="header-section">
+    <h2>Historial de Ventas</h2>
+  </div>
+
+  <div class="table-card">
+    <table class="custom-table">
+      <thead>
+        <tr>
+          <th>ID Ticket</th>
+          <th>Fecha de Operación</th>
+          <th>Atendido por</th>
+          <th>Monto Cobrado</th>
+          <th style="text-align: center;">Ver Detalles</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let venta of ventas">
+          <td style="font-weight: bold; color: #d4af37;">#{{ venta.id_venta }}</td>
+          <td>{{ venta.fecha | date:'medium' }}</td>
+          <td>
+            <span class="role-badge empleado">{{ venta.cajero }}</span>
+          </td>
+          <td style="font-weight: bold; color: #22c55e;">{{ venta.total | currency:'USD' }}</td>
+          <td class="actions" style="text-align: center;">
+            <button class="btn-icon edit" (click)="verDetalle(venta)" style="background: rgba(59, 130, 246, 0.2); color: #3b82f6; border: 1px solid #3b82f6;">
+              <i class="fas fa-eye"></i>
+            </button>
+          </td>
+        </tr>
+        <tr *ngIf="ventas.length === 0">
+          <td colspan="5" style="text-align: center; padding: 2rem;">No hay ventas registradas aún.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

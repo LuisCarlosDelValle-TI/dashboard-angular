@@ -13,7 +13,7 @@ import { ComprasComponent } from './admin/compras/compras';
 import { UsersComponent } from './admin/users/users';
 import { ProductsComponent } from './admin/products/products';
 import { ProveedoresComponent } from './admin/proveedores/proveedores';
-import { ReportComponent } from './admin/report/report'; 
+import { ReportesComponent } from './admin/reportes/reportes'; 
 
 export const routes: Routes = [
 
@@ -31,7 +31,7 @@ export const routes: Routes = [
       { path: 'users', component: UsersComponent },
       { path: 'products', component: ProductsComponent },
       { path: 'proveedores', component: ProveedoresComponent },
-      { path: 'report', component: ReportComponent }, // ⭐ NUEVA RUTA
+      { path: 'reportes', component: ReportesComponent }, 
       { path: '', redirectTo: 'dashboard', pathMatch: 'full' }
     ]
   },
