@@ -8,7 +8,7 @@ import Swal from 'sweetalert2';
   standalone: true,
   imports: [CommonModule],
   templateUrl: './reportes.html',
-  styleUrls: ['../ventas/ventas.css'] 
+  styleUrls: ['../ventas/ventas.css']
 })
 export class ReportesComponent implements OnInit {
   ventas: any[] = [];
@@ -16,52 +16,57 @@ export class ReportesComponent implements OnInit {
   constructor(private reportesService: ReportesService, private cdr: ChangeDetectorRef) {}
 
   ngOnInit(): void {
-    // Solo cargamos la lista general
     this.cargarVentas();
   }
 
   cargarVentas() {
     this.reportesService.getVentas().subscribe({
       next: (data: any) => {
-        // Aseguramos que data sea array para que la tabla no se rompa
-        this.ventas = Array.isArray(data) ? data : (data.ventas || []);
+        this.ventas = Array.isArray(data) ? data : (data.ventas || data.data || []);
         this.cdr.detectChanges();
       },
       error: (err) => {
-        console.error('Error en Render:', err);
+        console.error(err);
         this.ventas = [];
       }
     });
   }
 
   verDetalle(venta: any) {
-    // Sacamos el ID puro
     const id = venta.id_venta || venta.id;
     if (!id) return;
 
     this.reportesService.getDetalleVenta(id).subscribe({
       next: (detalles) => {
-        const lista = Array.isArray(detalles) ? detalles : [];
-        let html = `<table style="width:100%; text-align:left; border-collapse: collapse;">
-          <tr style="color: #8b9bb4; font-size: 0.8rem; border-bottom: 1px solid #2a3449;">
-            <th>Joya</th><th>Cant.</th><th>Subtotal</th>
-          </tr>`;
+        const lista = Array.isArray(detalles) ? detalles : (detalles.data || []);
+        let html = `<table style="width:100%; text-align:left; border-collapse: collapse; margin-top: 15px;">
+            <tr style="border-bottom: 1px solid #2a3449; color: #8b9bb4; font-size: 0.9rem;">
+              <th style="padding-bottom: 8px;">Joya</th>
+              <th style="padding-bottom: 8px;">Cant.</th>
+              <th style="padding-bottom: 8px;">Subtotal</th>
+            </tr>`;
         
         lista.forEach((item: any) => {
-          html += `<tr style="color: #fff; font-size: 0.9rem; border-bottom: 1px solid #2a3449;">
-            <td style="padding: 8px 0;">${item.producto || item.nombre || 'Producto'}</td>
-            <td>${item.cantidad}</td>
-            <td>$${item.subtotal}</td>
-          </tr>`;
+          html += `<tr style="border-bottom: 1px solid #2a3449; color: #fff; font-size: 0.9rem;">
+              <td style="padding: 10px 0;">${item.producto || item.nombre || 'Producto'}</td>
+              <td style="padding: 10px 0;">${item.cantidad}</td>
+              <td style="padding: 10px 0;">$${item.subtotal}</td>
+            </tr>`;
         });
-        html += `</table><h2 style="text-align:right; color:#d4af37;">TOTAL: $${venta.total}</h2>`;
+        html += `</table>`;
 
         Swal.fire({
           title: `Ticket #${id}`,
-          html: html,
+          html: `<div style="text-align: left; font-family: 'Poppins', sans-serif;">
+              <p style="margin: 0; color: #8b9bb4; font-size: 0.9rem;"><strong>Cajero:</strong> ${venta.cajero || 'N/A'}</p>
+              ${html}
+              <h2 style="text-align: right; color: #d4af37; margin-top: 20px;">TOTAL: $${venta.total}</h2>
+            </div>`,
           background: '#1b2130',
-          color: '#fff',
-          confirmButtonColor: '#d4af37'
+          color: '#ffffff',
+          confirmButtonColor: '#d4af37',
+          confirmButtonText: 'Cerrar Recibo',
+          width: '400px'
         });
       },
       error: () => Swal.fire('Error', 'No se pudo cargar el detalle', 'error')

@@ -5,15 +5,15 @@ import { Observable } from 'rxjs';
 
 @Injectable({ providedIn: 'root' })
 export class ReportesService {
-  private salesUrl = `${environment.apiUrl}/ventas`;
+  private apiUrl = `${environment.apiUrl}/ventas`;
 
   constructor(private http: HttpClient) {}
 
   getVentas(): Observable<any[]> {
-    return this.http.get<any[]>(this.salesUrl);
+    return this.http.get<any[]>(this.apiUrl);
   }
 
   getDetalleVenta(id: any): Observable<any> {
-    return this.http.get(`${this.salesUrl}/${id}`);
+    return this.http.get(`${this.apiUrl}/${id}`);
   }
 }
