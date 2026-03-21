@@ -3,14 +3,16 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 
-
 @Injectable({ providedIn: 'root' })
 export class ComprasService {
- private URL = `${environment.apiUrl}/compras`;
+  // Esta variable YA tiene guardado ".../api/compras"
+  private URL = `${environment.apiUrl}/compras`;
 
   constructor(private http: HttpClient) {}
 
   registrarCompra(compra: any): Observable<any> {
-    return this.http.post(this.URL, compra);
+    // MAL: return this.http.post(environment.apiUrl, compra);
+    // BIEN: Usamos la variable de arriba que tiene la ruta completa
+    return this.http.post(this.URL, compra); 
   }
 }
