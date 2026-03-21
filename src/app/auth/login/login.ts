@@ -32,7 +32,7 @@ export class LoginComponent {
   }
 
   submit() {
-    // <-- CAMBIO: Alerta si el formulario es inválido o el correo está mal escrito
+    
     if (this.loginForm.invalid) {
       this.loginForm.markAllAsTouched();
       Swal.fire({
@@ -55,7 +55,7 @@ export class LoginComponent {
 
         this.loginError = false;
 
-        // <-- CAMBIO: Alerta de éxito antes de moverlo de pantalla
+       
         Swal.fire({
           icon: 'success',
           title: `¡Bienvenido, ${res.usuario.nombre}!`,
@@ -66,7 +66,7 @@ export class LoginComponent {
           if (res.usuario.rol === 'dueño') {
             this.router.navigate(['/admin/dashboard']);
           } else {
-            this.router.navigate(['/admin/products']); 
+            this.router.navigate(['/admin/ventas']); 
           }
         });
       },
